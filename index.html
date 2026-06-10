@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#0f172a">
+
+    <title>SIPATEN PRO V3</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- =========================
+    LOGIN
+    ========================= -->
+
+    <div id="loginPage" class="login-container">
+
+        <div class="login-box">
+
+            <h1>SIPATEN PRO</h1>
+
+            <p>Sistem Informasi Pengelolaan Petak Terminal</p>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Username"
+                autocomplete="username">
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Password"
+                autocomplete="current-password">
+
+            <button type="button" onclick="login()">
+                <i class="fas fa-right-to-bracket"></i>
+                Masuk
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+    APP
+    ========================= -->
+
+    <div id="app" class="hidden">
+
+        <!-- =========================
+        SIDEBAR
+        ========================= -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+
+                <h2>SIPATEN</h2>
+
+                <span>PRO V3</span>
+
+            </div>
+
+            <ul>
+
+                <li onclick="showPage('dashboardPage')">
+                    <i class="fas fa-chart-line"></i>
+                    Dashboard
+                </li>
+
+                <li onclick="showPage('denahPage')">
+                    <i class="fas fa-map"></i>
+                    Denah Petak
+                </li>
+
+                <li onclick="showPage('petakPage')">
+                    <i class="fas fa-store"></i>
+                    Data Petak
+                </li>
+
+                <li onclick="showPage('bayarPage')">
+                    <i class="fas fa-money-bill-wave"></i>
+                    Pembayaran
+                </li>
+
+                <li onclick="showPage('riwayatPage')">
+                    <i class="fas fa-clock-rotate-left"></i>
+                    Riwayat
+                </li>
+
+                <li onclick="showPage('penunggakPage')">
+                    <i class="fas fa-triangle-exclamation"></i>
+                    Penunggak
+                </li>
+
+                <li onclick="logout()">
+                    <i class="fas fa-right-from-bracket"></i>
+                    Logout
+                </li>
+
+            </ul>
+
+        </aside>
+
+        <!-- =========================
+        CONTENT
+        ========================= -->
+
+        <main class="content">
+
+            <header class="topbar">
+
+                <button
+                    type="button"
+                    class="menu-toggle"
+                    onclick="toggleSidebar()">
+
+                    <i class="fas fa-bars"></i>
+
+                </button>
+
+                <h1>SIPATEN PRO V3</h1>
+
+                <div class="header-right">
+
+                    <button
+                        type="button"
+                        class="dark-btn"
+                        onclick="toggleDarkMode()">
+
+                        <i class="fas fa-moon"></i>
+
+                    </button>
+
+                    <span id="tanggalHari"></span>
+
+                </div>
+
+            </header>
+
+            <!-- =========================
+            DASHBOARD
+            ========================= -->
+
+            <section id="dashboardPage" class="page">
+
+                <h2>Dashboard</h2>
+
+                <div class="dashboard-grid">
+
+                    <div class="card total">
+                        <h3>Total Petak</h3>
+                        <span id="totalPetak">0</span>
+                    </div>
+
+                    <div class="card terisi">
+                        <h3>Terisi</h3>
+                        <span id="jumlahTerisi">0</span>
+                    </div>
+
+                    <div class="card kosong">
+                        <h3>Kosong</h3>
+                        <span id="jumlahKosong">0</span>
+                    </div>
+
+                    <div class="card bayar">
+                        <h3>Membayar Bulan Ini</h3>
+                        <span id="jumlahBayar">0</span>
+                    </div>
+
+                    <div class="card belum">
+                        <h3>Belum Bayar</h3>
+                        <span id="jumlahBelum">0</span>
+                    </div>
+
+                    <div class="card tunggak">
+                        <h3>Menunggak</h3>
+                        <span id="jumlahTunggak">0</span>
+                    </div>
+
+                    <div class="card pendapatan">
+                        <h3>Total Pendapatan</h3>
+                        <span id="totalPendapatan">Rp 0</span>
+                    </div>
+
+                    <div class="card pendapatan">
+                        <h3>Pendapatan Bulan Ini</h3>
+                        <span id="pendapatanBulan">Rp 0</span>
+                    </div>
+
+                    <div class="card occupancy">
+                        <h3>Tingkat Hunian</h3>
+                        <span id="occupancyRate">0%</span>
+                    </div>
+
+                </div>
+
+                <div class="chart-container">
+
+                    <canvas id="chartPendapatan"></canvas>
+
+                </div>
+
+            </section>
+
+            <!-- =========================
+            DENAH PETAK
+            ========================= -->
+
+            <section id="denahPage" class="page hidden">
+
+                <h2>Denah Petak Terminal</h2>
+
+                <div class="legend">
+
+                    <div>
+                        <span class="warna hijau"></span>
+                        Terisi & Membayar
+                    </div>
+
+                    <div>
+                        <span class="warna kuning"></span>
+                        Belum Bayar
+                    </div>
+
+                    <div>
+                        <span class="warna merah"></span>
+                        Menunggak
+                    </div>
+
+                    <div>
+                        <span class="warna biru"></span>
+                        Kosong
+                    </div>
+
+                </div>
+
+                <div id="terminalMap" class="blok-container"></div>
+
+            </section>
+
+            <!-- =========================
+            DATA PETAK
+            ========================= -->
+
+            <section id="petakPage" class="page hidden">
+
+                <h2>Data Petak</h2>
+
+                <div class="toolbar">
+
+                    <input
+                        type="text"
+                        id="searchPetak"
+                        placeholder="Cari petak, penyewa, usaha, atau status">
+
+                    <select id="filterBlok">
+
+                        <option value="">Semua Blok</option>
+                        <option value="A">Blok A</option>
+                        <option value="B">Blok B</option>
+                        <option value="C">Blok C</option>
+                        <option value="D">Blok D</option>
+                        <option value="E">Blok E</option>
+
+                    </select>
+
+                    <select id="filterStatus">
+
+                        <option value="">Semua Status</option>
+                        <option value="Terisi">Terisi</option>
+                        <option value="Kosong">Kosong</option>
+
+                    </select>
+
+                    <button type="button" onclick="loadData()">
+                        <i class="fas fa-rotate"></i>
+                        Refresh
+                    </button>
+
+                    <button type="button" onclick="exportExcel()">
+                        <i class="fas fa-file-excel"></i>
+                        Excel
+                    </button>
+
+                    <button type="button" onclick="exportPDF()">
+                        <i class="fas fa-file-pdf"></i>
+                        PDF
+                    </button>
+
+                </div>
+
+                <form id="formPetak">
+
+                    <div class="form-grid">
+
+                        <input type="hidden" id="idPetak">
+
+                        <input
+                            type="text"
+                            id="petak"
+                            placeholder="Nomor Petak"
+                            required>
+
+                        <select id="blok" required>
+
+                            <option value="">Pilih Blok</option>
+                            <option value="A">Blok A</option>
+                            <option value="B">Blok B</option>
+                            <option value="C">Blok C</option>
+                            <option value="D">Blok D</option>
+                            <option value="E">Blok E</option>
+
+                        </select>
+
+                        <select id="lantai" required>
+
+                            <option value="Bawah">Bawah</option>
+                            <option value="Atas">Atas</option>
+
+                        </select>
+
+                        <input
+                            type="text"
+                            id="penyewa"
+                            placeholder="Nama Penyewa">
+
+                        <input
+                            type="text"
+                            id="usaha"
+                            placeholder="Jenis Usaha">
+
+                        <input
+                            type="text"
+                            id="hp"
+                            placeholder="Nomor HP">
+
+                        <select id="statusPetak">
+
+                            <option value="Terisi">Terisi</option>
+                            <option value="Kosong">Kosong</option>
+
+                        </select>
+
+                        <input
+                            type="number"
+                            id="setoran"
+                            placeholder="Setoran per Bulan"
+                            min="0">
+
+                        <textarea
+                            id="catatan"
+                            placeholder="Catatan"></textarea>
+
+                    </div>
+
+                    <div class="button-group">
+
+                        <button type="submit">
+                            <i class="fas fa-save"></i>
+                            Simpan
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="updatePetak()">
+
+                            <i class="fas fa-pen"></i>
+                            Update
+
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="hapusPetak()">
+
+                            <i class="fas fa-trash"></i>
+                            Hapus
+
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="resetFormPetak()">
+
+                            <i class="fas fa-rotate-left"></i>
+                            Reset
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Petak</th>
+                                <th>Blok</th>
+                                <th>Lantai</th>
+                                <th>Penyewa</th>
+                                <th>Usaha</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tabelPetak"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- =========================
+            PEMBAYARAN
+            ========================= -->
+
+            <section id="bayarPage" class="page hidden">
+
+                <h2>Input Pembayaran</h2>
+
+                <form id="formPembayaran">
+
+                    <div class="form-grid">
+
+                        <input type="hidden" id="idPembayaran">
+
+                        <input
+                            type="text"
+                            id="bayarPetak"
+                            placeholder="Nomor Petak"
+                            required>
+
+                        <input
+                            type="text"
+                            id="bayarPenyewa"
+                            placeholder="Nama Penyewa">
+
+                        <input
+                            type="date"
+                            id="tanggalBayar"
+                            required>
+
+                        <input
+                            type="text"
+                            id="periodeBayar"
+                            placeholder="Contoh: Juni 2026"
+                            required>
+
+                        <input
+                            type="number"
+                            id="nominalBayar"
+                            placeholder="Nominal"
+                            min="0">
+
+                        <select id="statusBayar">
+
+                            <option value="MEMBAYAR">MEMBAYAR</option>
+                            <option value="BELUM BAYAR">BELUM BAYAR</option>
+                            <option value="MENUNGGAK">MENUNGGAK</option>
+
+                        </select>
+
+                        <textarea
+                            id="keteranganBayar"
+                            placeholder="Keterangan"></textarea>
+
+                    </div>
+
+                    <div class="button-group">
+
+                        <button type="submit">
+                            <i class="fas fa-money-bill-wave"></i>
+                            Simpan Pembayaran
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="updatePembayaran()">
+
+                            <i class="fas fa-pen"></i>
+                            Update
+
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="resetFormBayar()">
+
+                            <i class="fas fa-rotate-left"></i>
+                            Reset
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- =========================
+            RIWAYAT PEMBAYARAN
+            ========================= -->
+
+            <section id="riwayatPage" class="page hidden">
+
+                <h2>Riwayat Pembayaran</h2>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Petak</th>
+                                <th>Penyewa</th>
+                                <th>Periode</th>
+                                <th>Nominal</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tabelRiwayat"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- =========================
+            PENUNGGAK
+            ========================= -->
+
+            <section id="penunggakPage" class="page hidden">
+
+                <h2>Daftar Penunggak</h2>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Petak</th>
+                                <th>Blok</th>
+                                <th>Penyewa</th>
+                                <th>Bulan Menunggak</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tabelPenunggak"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- =========================
+            FOOTER
+            ========================= -->
+
+            <footer class="footer hidden">
+
+                <p>
+                    SIPATEN PRO V3 |
+                    Sistem Informasi Pengelolaan Petak Terminal
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- =========================
+    MODAL DETAIL PETAK
+    ========================= -->
+
+    <div id="modalPetak" class="modal hidden">
+
+        <div class="modal-content">
+
+            <span
+                class="close"
+                onclick="tutupModal()">
+
+                ×
+
+            </span>
+
+            <h2>Detail Petak</h2>
+
+            <div id="detailPetak"></div>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+    LOADING
+    ========================= -->
+
+    <div id="loadingOverlay" class="loading-overlay hidden">
+
+        <div class="loading-box">
+
+            <i class="fas fa-spinner fa-spin"></i>
+
+            <p>Memuat data...</p>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+    TOAST
+    ========================= -->
+
+    <div id="toast" class="toast hidden">
+
+        <span id="toastText"></span>
+
+    </div>
+
+    <!-- =========================
+    LIBRARY
+    ========================= -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- =========================
+    SCRIPT APP
+    ========================= -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
